@@ -70,6 +70,7 @@ explicit tap URL because its name does not have Homebrew's `homebrew-` prefix:
 
 ```sh
 brew tap scotthaleen/wgprobe https://github.com/scotthaleen/wgprobe
+brew trust --formula scotthaleen/wgprobe/wgprobe scotthaleen/wgprobe/nordprobe
 brew install scotthaleen/wgprobe/wgprobe
 brew install scotthaleen/wgprobe/nordprobe
 ```
