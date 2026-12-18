@@ -149,7 +149,7 @@ struct ProbeSlot;
 impl ProbeSlot {
     fn acquire() -> Result<Self> {
         ACTIVE_PROBES
-            .fetch_update(Ordering::AcqRel, Ordering::Acquire, |active| {
+            .try_update(Ordering::AcqRel, Ordering::Acquire, |active| {
                 (active < MAX_CONCURRENT_PROBES).then_some(active + 1)
             })
             .map_err(|_| {

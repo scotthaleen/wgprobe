@@ -307,6 +307,8 @@ jobs:
       - run: brew style Formula/wgprobe.rb Formula/nordprobe.rb
       - name: Register checkout as a tap
         run: brew tap scotthaleen/wgprobe "file://$GITHUB_WORKSPACE"
+      - name: Trust the two formulas from this checkout
+        run: brew trust --formula scotthaleen/wgprobe/wgprobe scotthaleen/wgprobe/nordprobe
       - run: >-
           brew audit --strict
           scotthaleen/wgprobe/wgprobe
