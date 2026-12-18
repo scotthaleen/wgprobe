@@ -1,8 +1,8 @@
 class Wgprobe < Formula
   desc "Probe a WireGuard endpoint without creating a tunnel interface"
   homepage "https://github.com/scotthaleen/wgprobe"
-  url "https://github.com/scotthaleen/wgprobe/archive/refs/tags/v0.1.6.tar.gz"
-  sha256 "58d6bbf420aad06b1c15cf7783d948f1c55e1153fd9c5f1e212798c9dd383373"
+  url "https://github.com/scotthaleen/wgprobe/archive/refs/tags/v0.1.7.tar.gz"
+  sha256 "1ce76ec3f7f7a1040ee44c2f4a50e77b82c212161a24077c14a605a1cf80fac3"
   license "MIT"
   head "https://github.com/scotthaleen/wgprobe.git", branch: "master"
 
@@ -13,7 +13,7 @@ class Wgprobe < Formula
   end
 
   test do
-    assert_match "wgprobe 0.1.6", shell_output("#{bin}/wgprobe --version")
+    assert_match "wgprobe 0.1.7", shell_output("#{bin}/wgprobe --version")
     assert_match "Usage: wgprobe", shell_output("#{bin}/wgprobe --help")
   end
 end
