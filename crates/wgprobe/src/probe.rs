@@ -576,7 +576,7 @@ struct ResolverSlot;
 impl ResolverSlot {
     fn acquire() -> Option<Self> {
         ACTIVE_RESOLVER_WORKERS
-            .fetch_update(Ordering::AcqRel, Ordering::Acquire, |active| {
+            .try_update(Ordering::AcqRel, Ordering::Acquire, |active| {
                 (active < MAX_RESOLVER_WORKERS).then_some(active + 1)
             })
             .ok()
